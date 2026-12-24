@@ -73,9 +73,9 @@
 | `https://senkrov.com` | `senkrov/site` | Root personal hub & interactive `concepts/<NN-slug>/` showcase |
 | `https://tf.senkrov.com` | `senkrov/trade-frontier` | 3D isometric town-builder (Worker + D1 + DO + Android `com.senkrov.tradefrontier`) |
 | `https://sphaera.senkrov.com` | `senkrov/sphaera` | 3D Earth & live orbital telemetry platform |
-| `https://pw.senkrov.com` | `senkrov/pinball-wizard` | 3D browser retro pinball & CRT arcade hall |
+| `https://arcade.senkrov.com` | `senkrov/arcade` | 3D browser retro pinball & CRT arcade hall |
 | `https://roc.senkrov.com` | `senkrov/roc` | 3D space strategy (Worker + Hibernating SQLite DO) |
-| `https://sand-is-cool.senkrov.com` | `senkrov/sand-is-cool` | WebGL2 granular sand physics puzzle game |
+| `https://sand.senkrov.com` | `senkrov/sand-is-cool` | WebGL2 granular sand physics puzzle game |
 | `https://aetherdrift.senkrov.com` | `senkrov/aetherdrift` | Infinite multi-biome 3D morphing WebGL exploration app |
 | `https://www.palenvillepoet.com` | `senkrov/palenville-poet` | Poetry archive & voice-recording platform |
 | Android (`com.senkrov.autoeye`) | `senkrov/auto-eye` | Native Galaxy S26 Ultra rear-camera vehicle detection & HUD APK |

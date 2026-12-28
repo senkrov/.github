@@ -68,17 +68,18 @@
 
 ### Active Domain & Project Map
 
-| Surface / Domain | Repository | Stack & Role |
-| :--- | :--- | :--- |
-| `https://senkrov.com` | `senkrov/site` | Root personal hub & interactive `concepts/<NN-slug>/` showcase |
-| `https://tf.senkrov.com` | `senkrov/trade-frontier` | 3D isometric town-builder (Worker + D1 + DO + Android `com.senkrov.tradefrontier`) |
-| `https://sphaera.senkrov.com` | `senkrov/sphaera` | 3D Earth & live orbital telemetry platform |
-| `https://arcade.senkrov.com` | `senkrov/arcade` | 3D browser retro pinball & CRT arcade hall |
-| `https://roc.senkrov.com` | `senkrov/roc` | 3D space strategy (Worker + Hibernating SQLite DO) |
-| `https://sand.senkrov.com` | `senkrov/sand-is-cool` | WebGL2 granular sand physics puzzle game |
-| `https://aetherdrift.senkrov.com` | `senkrov/aetherdrift` | Infinite multi-biome 3D morphing WebGL exploration app |
-| `https://www.palenvillepoet.com` | `senkrov/palenville-poet` | Poetry archive & voice-recording platform |
-| Android (`com.senkrov.autoeye`) | `senkrov/auto-eye` | Native Galaxy S26 Ultra rear-camera vehicle detection & HUD APK |
+| Surface / Domain | Repository | Cloudflare Edge (Worker / D1 / KV / DO) | Stack & Role |
+| :--- | :--- | :--- | :--- |
+| `https://senkrov.com` (`www`, `/tv`) | `senkrov/site` | Worker `site` + Static Assets (`ASSETS`; `/tv`, `/tv/*`, `/media/*`) | Root personal hub (3D WebGL nanobot showcase) & `/tv` commercials archive (`HTTP 206` Range `.mp4` streaming) |
+| `https://arcade.senkrov.com` | `senkrov/arcade` | Worker `arcade` + Static Assets (`ASSETS`) + D1 `arcade-db` (`DB`; `/api/sessions`, `/api/scores`) | 3D browser retro pinball & upright CRT arcade hall (Three.js + 240Hz deterministic Rapier2D) |
+| `https://sand.senkrov.com` | `senkrov/sand-is-cool` | Worker `sand-is-cool` + Static Assets (`ASSETS`) + D1 `sand-is-cool-db` (`DB`; `/api/sessions`, `/api/scores`) | Zero-dependency WebGL2 Dual-Phase 1px granular sand physics puzzle game |
+| `https://bc.senkrov.com` | `senkrov/blood-crescent` | Worker `blood-crescent` + Static Assets (`ASSETS`) + D1 `blood-crescent-db` (`DB`; `/api/leaderboard`) | Zero-dependency 2D top-down dark fantasy combat arena (20-level campaign, 4 Act Bosses & Hall of Blood) |
+| `https://oracle.senkrov.com` | `senkrov/pocket-oracle` | Worker `pocket-oracle` (Static Assets SPA only; no D1/KV/DO) | Offline-ready 78-card Tarot, VSOP87 geocentric natal chart & 2-person synastry handheld web app |
+| `https://tf.senkrov.com` + Android (`com.senkrov.tradefrontier`) | `senkrov/trade-frontier` | Worker `trade-frontier` + Static Assets (`ASSETS`) + D1 `trade-frontier-db` (`DB`) + SQLite DO `AccountEventsDO` (`ACCOUNT_EVENTS`) | 3D isometric homestead & town-builder (Web + Capacitor Android APK) |
+| `https://palenvillepoet.com` (`www`) | `senkrov/palenville-poet` | Worker `palenville-poet` + Static Assets (`ASSETS`) + D1 `palenville-studio-db` (`STUDIO_DB`) + KV (`STUDIO_AUDIO`; `/api/studio/*`) | Collected poetry archive, word-aligned voice-recording player & studio platform (private repo) |
+| `https://gt.senkrov.com` *(staged — pre-deploy)* | `senkrov/ground-truth` | Worker `ground-truth` (Static Assets SPA only; pending initial push & DNS bind) | Serverless interactive Mathematics, History & AI/Computing learning platform |
+| Android (`com.senkrov.autoeye`) | `senkrov/auto-eye` | None (GitHub Actions APK & `yolo11n` release asset) | Native Galaxy S26 Ultra (`arm64-v8a`, `minSdk 34`, `targetSdk 36`, 16 KB ELF) rear-camera vehicle detection & HUD APK |
+| GitHub Account Standards | `senkrov/.github` | None | Canonical account-wide `AGENTS.md` engineering, hygiene & CI/CD standards |
 
 ### Cross-Repo Event Triggers
 
@@ -86,8 +87,8 @@ Whenever an operation triggers one of the events below, execute or flag its conn
 
 1. **Hosting a New Web App on `<slug>.senkrov.com`:**
    - **In `senkrov/<repo>`:** Configure `wrangler.jsonc` with `"workers_dev": false` and `"routes": [{ "pattern": "<slug>.senkrov.com", "custom_domain": true }]` so Cloudflare binds DNS and SSL on zone `senkrov.com` automatically on deploy. Verify `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets exist on `senkrov/<repo>`.
-   - **In `senkrov/site` (`https://senkrov.com`):** Prompt the user (or update `~/projects/site` when authorized) to add the new project link (`https://<slug>.senkrov.com`) to the active homepage concept in `senkrov/site`—never overwrite or delete existing `concepts/<NN-slug>/` folders.
-   - **In `senkrov/.github`:** Add the new subdomain and repository row to the **Active Domain & Project Map** above.
+   - **In `senkrov/site` (`https://senkrov.com`):** Prompt the user (or update `senkrov/site` when authorized) to add the new project link (`https://<slug>.senkrov.com`) to `PROJECTS` in `public/js/app.js` and `#project-index` in `public/index.html`.
+   - **In `senkrov/.github`:** Add the new subdomain, repository, and Cloudflare bindings row to the **Active Domain & Project Map** above.
 2. **Renaming, Archiving, or Retiring a Subdomain / Project:**
    - Update or remove its portal entry in `senkrov/site`, update the table in `senkrov/.github/AGENTS.md`, and remind the user to remove stale Cloudflare Worker custom-domain routes if the Worker name changed.
 3. **Pairing an Android APK (`com.senkrov.<app>`) with a Web Domain:**

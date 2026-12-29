@@ -77,7 +77,7 @@
 | `https://oracle.senkrov.com` | `senkrov/pocket-oracle` | Worker `pocket-oracle` (Static Assets SPA only; no D1/KV/DO) | Offline-ready 78-card Tarot, VSOP87 geocentric natal chart & 2-person synastry handheld web app |
 | `https://tf.senkrov.com` + Android (`com.senkrov.tradefrontier`) | `senkrov/trade-frontier` | Worker `trade-frontier` + Static Assets (`ASSETS`) + D1 `trade-frontier-db` (`DB`) + SQLite DO `AccountEventsDO` (`ACCOUNT_EVENTS`) | 3D isometric homestead & town-builder (Web + Capacitor Android APK) |
 | `https://palenvillepoet.com` (`www`) | `senkrov/palenville-poet` | Worker `palenville-poet` + Static Assets (`ASSETS`) + D1 `palenville-studio-db` (`STUDIO_DB`) + KV (`STUDIO_AUDIO`; `/api/studio/*`) | Collected poetry archive, word-aligned voice-recording player & studio platform (private repo) |
-| `https://gt.senkrov.com` *(staged — pre-deploy)* | `senkrov/ground-truth` | Worker `ground-truth` (Static Assets SPA only; pending initial push & DNS bind) | Serverless interactive Mathematics, History & AI/Computing learning platform |
+| `https://learn.senkrov.com` | `senkrov/learn` | Worker `learn` (Static Assets SPA only; `workers_dev: false`, no D1/KV/DO) | Serverless interactive mental-model simulations on a borderless 60fps HTML5 `<canvas>` (`v0.1.0`; React 19 + Tailwind CSS v4 + Vitest) |
 | Android (`com.senkrov.autoeye`) | `senkrov/auto-eye` | None (GitHub Actions APK & `yolo11n` release asset) | Native Galaxy S26 Ultra (`arm64-v8a`, `minSdk 34`, `targetSdk 36`, 16 KB ELF) rear-camera vehicle detection & HUD APK |
 | GitHub Account Standards | `senkrov/.github` | None | Canonical account-wide `AGENTS.md` engineering, hygiene & CI/CD standards |
 

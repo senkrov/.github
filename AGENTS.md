@@ -30,6 +30,10 @@
 2. **Lean Frontend & Runtime:**
    - Default to lightweight modular DOM/CSS (`src/ui/`) and zero unnecessary runtime dependencies—do not introduce React, Vue, Tailwind, UI component libraries, or external third-party CDN assets unless explicitly required by the repo's local `AGENTS.md`.
 
+3. **Paid & Rate-Limited External Data:**
+   - Browsers never call paid or rate-limited upstream APIs directly. The Worker fetches, caches (Cache API / KV / R2), and serves; global feeds refresh on a configurable Cron Trigger interval, and location data loads lazily (zoom threshold, snapped grid cells, short TTL).
+   - Enforce per-source daily budgets in the Worker in addition to provider quota caps, restrict browser-exposed keys by HTTP referrer, and respect each provider's caching terms.
+
 ---
 
 ## 3. Autonomous CI/CD & Live Release Workflow
@@ -73,12 +77,12 @@
 | `https://senkrov.com` (`www`, `/tv`) | `senkrov/site` | Worker `site` + Static Assets (`ASSETS`; `/tv`, `/tv/*`, `/media/*`) | Root personal hub (3D WebGL nanobot showcase) & `/tv` commercials archive (`HTTP 206` Range `.mp4` streaming) |
 | `https://arcade.senkrov.com` | `senkrov/arcade` | Worker `arcade` + Static Assets (`ASSETS`) + D1 `arcade-db` (`DB`; `/api/sessions`, `/api/scores`) | 3D browser retro pinball & upright CRT arcade hall (Three.js + 240Hz deterministic Rapier2D) |
 | `https://sand.senkrov.com` | `senkrov/sand-is-cool` | Worker `sand-is-cool` + Static Assets (`ASSETS`) + D1 `sand-is-cool-db` (`DB`; `/api/sessions`, `/api/scores`) | Zero-dependency WebGL2 Dual-Phase 1px granular sand physics puzzle game |
-| `https://bc.senkrov.com` | `senkrov/blood-crescent` | Worker `blood-crescent` + Static Assets (`ASSETS`) + D1 `blood-crescent-db` (`DB`; `/api/leaderboard`) | Zero-dependency 2D top-down dark fantasy combat arena (20-level campaign, 4 Act Bosses & Hall of Blood) |
 | `https://oracle.senkrov.com` | `senkrov/pocket-oracle` | Worker `pocket-oracle` (Static Assets SPA only; no D1/KV/DO) | Offline-ready 78-card Tarot, VSOP87 geocentric natal chart & 2-person synastry handheld web app |
 | `https://tf.senkrov.com` + Android (`com.senkrov.tradefrontier`) | `senkrov/trade-frontier` | Worker `trade-frontier` + Static Assets (`ASSETS`) + D1 `trade-frontier-db` (`DB`) + SQLite DO `AccountEventsDO` (`ACCOUNT_EVENTS`) | 3D isometric homestead & town-builder (Web + Capacitor Android APK) |
 | `https://palenvillepoet.com` (`www`) | `senkrov/palenville-poet` | Worker `palenville-poet` + Static Assets (`ASSETS`) + D1 `palenville-studio-db` (`STUDIO_DB`) + KV (`STUDIO_AUDIO`; `/api/studio/*`) | Collected poetry archive, word-aligned voice-recording player & studio platform (private repo) |
 | `https://learn.senkrov.com` | `senkrov/learn` | Worker `learn` (Static Assets SPA only; `workers_dev: false`, no D1/KV/DO) | Serverless interactive mental-model simulations on a borderless 60fps HTML5 `<canvas>` (`v0.1.0`; React 19 + Tailwind CSS v4 + Vitest) |
-| Android (`com.senkrov.autoeye`) | `senkrov/auto-eye` | None (GitHub Actions APK & `yolo11n` release asset) | Native Galaxy S26 Ultra (`arm64-v8a`, `minSdk 34`, `targetSdk 36`, 16 KB ELF) rear-camera vehicle detection & HUD APK |
+| `https://sanctum.senkrov.com` | `senkrov/sanctum` | Worker `sanctum` + Static Assets (`ASSETS`) + D1 `sanctum-db` + DO `SanctumLobbyRoom` | 1-4 player 2D pixel-art dark fantasy arena (co-op multiplayer lobbies) |
+| `earth.senkrov.com` (planned; not yet deployed) | `senkrov/earth` (planned) | Worker `earth` (planned) | Realistic browser digital Earth: CesiumJS + Photorealistic 3D Tiles, live ISS/Starlink/launch layers |
 | GitHub Account Standards | `senkrov/.github` | None | Canonical account-wide `AGENTS.md` engineering, hygiene & CI/CD standards |
 
 ### Cross-Repo Event Triggers
